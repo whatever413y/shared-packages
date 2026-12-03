@@ -52,6 +52,10 @@ class BillRequest {
   final int readingId;
   final int roomCharges;
   final int electricCharges;
+
+  /// The rate (whole pesos per kWh) [electricCharges] were computed with; not sent when `null` (an update then keeps
+  /// the bill's rate).
+  final int? electricityRate;
   final List<AdditionalCharge> additionalCharges;
   final String? receiptUrl;
 
@@ -60,6 +64,7 @@ class BillRequest {
     required this.readingId,
     required this.roomCharges,
     required this.electricCharges,
+    this.electricityRate,
     this.additionalCharges = const [],
     this.receiptUrl,
   });
@@ -69,6 +74,7 @@ class BillRequest {
     'reading_id': readingId,
     'room_charges': roomCharges,
     'electric_charges': electricCharges,
+    'electricity_rate': ?electricityRate,
     'additional_charges': additionalCharges.map((c) => c.toJson()).toList(),
     'receipt_url': receiptUrl,
   };
@@ -79,6 +85,7 @@ class BillRequest {
     'reading_id': '$readingId',
     'room_charges': '$roomCharges',
     'electric_charges': '$electricCharges',
+    if (electricityRate != null) 'electricity_rate': '$electricityRate',
     'additional_charges': jsonEncode(additionalCharges.map((c) => c.toJson()).toList()),
     'receipt_url': ?receiptUrl,
   };

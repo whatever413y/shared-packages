@@ -41,6 +41,12 @@ void main() {
       expect(bill.hasReceipt, isFalse);
       expect(bill.hasPayment, isFalse);
       expect(bill.status, BillStatus.unpaid);
+      expect(bill.electricityRate, 17);
+    });
+
+    test('billing_settings.json', () {
+      final settings = BillingSettings.fromJson(decoded('billing_settings.json') as Map<String, dynamic>);
+      expect(settings.electricityRate, 17);
     });
 
     test('bills.json and latest_bill.json have the same bill shape', () {
@@ -73,6 +79,10 @@ void main() {
     test('bill list and latest bill', () async {
       expect((await BillApi(serving('bills.json')).listForTenant(1)).single.totalAmount, 6050);
       expect((await BillApi(serving('latest_bill.json')).latestForTenant(1))!.totalAmount, 6050);
+    });
+
+    test('billing settings', () async {
+      expect((await BillingSettingsApi(serving('billing_settings.json')).get()).electricityRate, 17);
     });
 
     test('bill years', () async {

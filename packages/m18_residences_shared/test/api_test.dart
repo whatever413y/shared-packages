@@ -306,6 +306,18 @@ void main() {
     });
   });
 
+  group('BillingSettingsApi', () {
+    test('get reads the default rate; update puts it', () async {
+      final settings = BillingSettingsApi(client((request) async => json({'electricity_rate': request.method == 'PUT' ? 18 : 17}, 200)));
+
+      expect((await settings.get()).electricityRate, 17);
+      expect((sent.last.method, sent.last.url.path), ('GET', '/api/billing-settings'));
+      expect((await settings.update(const BillingSettings(electricityRate: 18))).electricityRate, 18);
+      expect((sent.last.method, sent.last.url.path), ('PUT', '/api/billing-settings'));
+      expect(jsonDecode(sent.last.body), {'electricity_rate': 18});
+    });
+  });
+
   group('PaymentApi', () {
     const gcash = {'id': 2, 'name': 'GCash', 'account_name': 'M18', 'account_number': '0900', 'sort_order': 2, 'has_image': true};
 

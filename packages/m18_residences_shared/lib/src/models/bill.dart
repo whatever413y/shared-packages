@@ -21,6 +21,10 @@ class Bill {
   final int readingId;
   final int roomCharges;
   final int electricCharges;
+
+  /// The rate (whole pesos per kWh) [electricCharges] were computed with; `null` for older bills whose rate isn't
+  /// known.
+  final int? electricityRate;
   final int totalAmount;
   final bool paid;
   final String? receiptUrl;
@@ -40,6 +44,7 @@ class Bill {
     required this.totalAmount,
     required this.paid,
     required this.createdAt,
+    this.electricityRate,
     this.receiptUrl,
     this.paymentUrl,
     this.additionalCharges = const [],
@@ -72,6 +77,7 @@ class Bill {
       readingId: bill['reading_id'] as int,
       roomCharges: bill['room_charges'] as int,
       electricCharges: bill['electric_charges'] as int,
+      electricityRate: bill['electricity_rate'] as int?,
       totalAmount: bill['total_amount'] as int,
       paid: bill['paid'] as bool,
       receiptUrl: bill['receipt_url'] as String?,

@@ -160,6 +160,11 @@ void main() {
         'electric_charges': '850',
         'additional_charges': '[{"amount":200,"description":"Water"}]',
       });
+
+      const withRate = BillRequest(tenantId: 2, readingId: 3, roomCharges: 5000, electricCharges: 850, electricityRate: 17);
+      expect(withRate.toJson()['electricity_rate'], 17);
+      expect(withRate.toMultipartFields()['electricity_rate'], '17');
+      expect(request.toJson().containsKey('electricity_rate'), isFalse, reason: "no rate: the server keeps the bill's");
     });
   });
 

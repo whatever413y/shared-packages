@@ -1,3 +1,7 @@
+## 0.13.0
+
+* Electricity rates: `Bill.electricityRate` (the rate its electric charges were computed with; `null` for older bills whose rate isn't known) and `BillRequest.electricityRate` (sent when set, also as a multipart field; left out, an update keeps the bill's rate). `BillingSettingsApi` (`get()`, `update(settings)`) reads and sets `BillingSettings.electricityRate`, the default a new bill starts from (admin only); `BillingSettings.maxElectricityRate` (1000) is the server's limit. Contract fixture `billing_settings.json`.
+
 ## 0.12.0
 
 * Several pictures in one upload: `pickOrPasteFiles(context, extensions, title:, maxFiles: 5)` gathers up to five pictures (several picked at once with the new `pickFiles`, or chosen and pasted one after another; one paste can carry several). They show as numbered thumbnails that can be moved earlier/later and removed; a PDF can only be attached on its own. `prepareReceipts(files)` stacks them top to bottom into one image (common width ≤ 1600 px, never enlarged, at most 16,000 px tall, WebP; one file goes through `prepareReceipt` as before), named `<first>-and-<n>-more.webp`. Helpers `stackLayout`, `combinedFileName`, `maxCombinedPictures`. Test ids `attach-thumb-<n>`, `attach-remove-<n>`, `attach-add`.
