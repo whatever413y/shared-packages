@@ -3,9 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import '../web/turnstile_view.dart';
 
 /// The Cloudflare Turnstile site key, set at build time like `API_URL` (`TURNSTILE_SITE_KEY` in `.env`, or
-/// `--dart-define=TURNSTILE_SITE_KEY=...`). Public: it only names the widget.
+/// `--dart-define=TURNSTILE_SITE_KEY=...`). Public: it only names the widget. [off] switches the captcha off: the
+/// login pages then show no widget and log in without a token (the API must have `TURNSTILE_SECRET=off` too).
 class TurnstileConfig {
   static const String _siteKey = String.fromEnvironment('TURNSTILE_SITE_KEY');
+
+  /// The site key value that switches the captcha off.
+  static const String off = 'off';
+
+  /// Whether the login pages show the captcha ([siteKey] is not [off]).
+  static bool get enabled => siteKey != off;
 
   static String get siteKey {
     if (_siteKey.isEmpty) {
@@ -19,14 +26,22 @@ class TurnstileConfig {
 }
 
 /// The state of a [TurnstileField]: its current token (single use, so take one per login attempt) and whether the
-/// widget failed to load.
+/// widget failed to load. With the captcha switched off ([enabled] false) it is always [ready], without a token.
 class TurnstileController extends ChangeNotifier {
+  /// Whether the login shows a [TurnstileField] and waits for its token; [TurnstileConfig.enabled] unless given.
+  final bool enabled;
+
+  TurnstileController({bool? enabled}) : enabled = enabled ?? TurnstileConfig.enabled;
+
   String? _token;
   String? _error;
   VoidCallback? _resetWidget;
 
   /// The token Cloudflare issued, or `null` while the check runs, after it expired, or after [reset].
   String? get token => _token;
+
+  /// Whether a login can be sent now: the captcha is off, or there is a [token].
+  bool get ready => !enabled || _token != null;
 
   /// Why the widget could not run (e.g. no connection), or `null`.
   String? get error => _error;

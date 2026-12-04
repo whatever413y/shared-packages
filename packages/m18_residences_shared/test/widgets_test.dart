@@ -261,10 +261,17 @@ void main() {
   group('Turnstile', () {
     test('the site key is required at build time', () {
       expect(() => TurnstileConfig.siteKey, throwsStateError);
+      expect(() => TurnstileController(), throwsStateError);
+    });
+
+    test('switched off, the controller is ready without a token', () {
+      final controller = TurnstileController(enabled: false);
+      expect((controller.ready, controller.token), (true, null));
     });
 
     testWidgets('the field has its test id and the widget size; the controller starts without a token', (tester) async {
-      final controller = TurnstileController();
+      final controller = TurnstileController(enabled: true);
+      expect(controller.ready, isFalse);
       await tester.pumpWidget(
         app(
           Scaffold(

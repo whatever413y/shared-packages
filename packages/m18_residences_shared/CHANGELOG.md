@@ -1,3 +1,7 @@
+## 0.14.0
+
+* Turnstile can be switched off: `TURNSTILE_SITE_KEY=off` (`TurnstileConfig.off`) makes `TurnstileConfig.enabled` false. `TurnstileController` takes `enabled` (default `TurnstileConfig.enabled`) and has `ready` (off, or a token is there): the login pages then hide `TurnstileField` and log in without a token. The API needs `TURNSTILE_SECRET=off` as well. A missing site key is still a `StateError`.
+
 ## 0.13.0
 
 * Electricity rates: `Bill.electricityRate` (the rate its electric charges were computed with; `null` for older bills whose rate isn't known) and `BillRequest.electricityRate` (sent when set, also as a multipart field; left out, an update keeps the bill's rate). `BillingSettingsApi` (`get()`, `update(settings)`) reads and sets `BillingSettings.electricityRate`, the default a new bill starts from (admin only); `BillingSettings.maxElectricityRate` (1000) is the server's limit. Contract fixture `billing_settings.json`.
